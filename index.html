@@ -1,34 +1,422 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRIVIA | Premium Brass Manufacturing</title>
 
-    <title>KRIVIA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+<style>
+:root{ --gold:#c9a14a; }
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body, h1, h2, h3, p, a, div, span, section, header, footer{
+  user-select:none;
+  cursor:default;
+}
+
+input, textarea{
+  user-select:text;
+  cursor:text;
+}
+
+body{font-family:'Poppins',sans-serif;color:#222;}
+h1,h2,h3{font-family:'Playfair Display',serif;color:#000;}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0;width:100%;
+  background:#fff;
+  padding:12px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+  box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+/* LOGO IMAGE */
+.header-logo{
+  height:70px;
+  width:auto;
+}
+
+/* NAV */
+nav{display:flex;align-items:center;}
+nav a{
+  position:relative;
+  padding:0 18px 6px;
+  text-decoration:none;
+  color:#222;
+  font-size:14px;
+  font-weight:500;
+  border-right:1px solid #ddd;
+}
+nav a:last-child{border-right:none;}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:0;
+  width:0%;height:2px;
+  background:var(--gold);
+  transition:.35s;
+}
+nav a:hover{color:var(--gold);}
+nav a:hover::after{width:100%;}
+.menu-toggle{display:none;font-size:28px;cursor:pointer;}
+
+/* HERO IMAGE */
+.hero{
+  position:relative;
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  padding:0 80px;
+  color:#fff;
+}
+.hero-bg{
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  animation:heroZoom 20s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{
+  0%{transform:scale(1);}
+  100%{transform:scale(1.08);}
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 50%,rgba(30,20,0,.65) 100%);
+  z-index:-1;
+}
+.hero-content{position:relative;z-index:1;}
+.hero h1{font-size:52px;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.4);}
+.hero p{margin:20px 0;max-width:550px;text-shadow:0 1px 8px rgba(0,0,0,.3);}
+.hero .btn{backdrop-filter:blur(4px);}
+
+/* BUTTON */
+.btn{
+  display:inline-block;
+  padding:12px 34px;
+  background:transparent;
+  color:var(--gold);
+  border:2px solid var(--gold);
+  text-decoration:none;
+  margin:8px 12px 0 0;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:1.2px;
+  cursor:pointer;
+  transition:.3s;
+}
+.btn:hover{background:var(--gold);color:#000;}
+
+/* SECTIONS */
+section{padding:80px;}
+.section-title{text-align:center;margin-bottom:40px;}
+.section-title h2{font-size:36px;}
+.about p,.mission p{max-width:900px;margin:auto;text-align:center;}
+
+/* GANESH BLESSING */
+.ganesh-blessing{
+  background:linear-gradient(135deg,#fdf6e3 0%,#fff8e7 50%,#fef9ef 100%);
+  text-align:center;
+  padding:60px 40px;
+  position:relative;
+  overflow:hidden;
+}
+.ganesh-blessing::before{
+  content:"";
+  position:absolute;
+  top:-60px;left:-60px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(201,161,74,.15),transparent 70%);
+  border-radius:50%;
+}
+.ganesh-blessing::after{
+  content:"";
+  position:absolute;
+  bottom:-60px;right:-60px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(201,161,74,.15),transparent 70%);
+  border-radius:50%;
+}
+.ganesh-blessing img{
+  width:220px;
+  height:220px;
+  object-fit:cover;
+  border-radius:50%;
+  border:4px solid var(--gold);
+  box-shadow:0 8px 40px rgba(201,161,74,.35);
+  margin-bottom:20px;
+  animation:ganeshGlow 3s ease-in-out infinite alternate;
+}
+@keyframes ganeshGlow{
+  0%{box-shadow:0 8px 40px rgba(201,161,74,.35);}
+  100%{box-shadow:0 12px 60px rgba(201,161,74,.55);}
+}
+.ganesh-blessing h2{
+  font-size:28px;
+  color:#8B6914;
+  margin-bottom:10px;
+}
+.ganesh-blessing p{
+  font-size:16px;
+  color:#666;
+  max-width:600px;
+  margin:auto;
+  line-height:1.7;
+  font-style:italic;
+}
+.ganesh-blessing .om-symbol{
+  font-size:32px;
+  color:var(--gold);
+  margin-bottom:10px;
+  display:block;
+}
+
+/* MISSION */
+.mission{background:#fafafa;}
+.mission p{line-height:1.8;font-size:15px;}
+
+/* PRODUCTS */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:30px;
+  max-width:1100px;
+  margin:auto;
+}
+.product-card{background:#f5f5f5;text-align:center;transition:.3s;border-radius:8px;overflow:hidden;}
+.product-image{height:240px;overflow:hidden;}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.product-card:hover .product-image img{transform:scale(1.08);}
+.product-card h3{padding:18px;font-size:16px;color:#333;}
+.product-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+}
+.view-more-wrap{text-align:center;margin-top:40px;}
+
+/* CLIENTS */
+.clients-section{background:#fff;padding:70px 0;overflow:hidden;}
+.clients-title{text-align:center;font-size:32px;margin-bottom:40px;}
+.logo-wrapper{overflow:hidden;width:100%;}
+.logo-track{display:flex;width:max-content;animation:scroll 25s linear infinite;}
+.logo-item{
+  width:180px;height:90px;margin:0 30px;
+  display:flex;align-items:center;justify-content:center;
+  background:#fafafa;border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,.06);
+}
+.logo-item img{max-width:70%;filter:grayscale(100%);opacity:.85;transition:.3s;}
+.logo-item img:hover{filter:grayscale(0);opacity:1;transform:scale(1.08);}
+@keyframes scroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* CONTACT */
+.contact{background:#3b3b3b;}
+.contact h2{color:#fff;}
+.contact input,.contact textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border:1px solid #ccc;
+}
+
+/* FOOTER */
+footer{
+  background:#000;
+  color:#fff;
+  text-align:center;
+  padding:10px;
+  font-size:14px;
+}
+
+/* POPUP */
+.popup-modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:3000;
+}
+.popup-content{
+  background:#fff;
+  padding:40px 35px;
+  max-width:420px;
+  width:90%;
+  text-align:center;
+  position:relative;
+  border-radius:6px;
+}
+.popup-close{
+  position:absolute;
+  top:10px;right:14px;
+  font-size:26px;
+  cursor:pointer;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .menu-toggle{display:block;}
+  nav{
+    position:absolute;
+    top:100%;left:0;width:100%;
+    background:#fff;
+    flex-direction:column;
+    display:none;
+  }
+  nav.active{display:flex;}
+  nav a{width:100%;padding:14px 10px;border-right:none;border-bottom:1px solid #ddd;}
+  .hero{padding:0 25px;text-align:center;}
+  .hero h1{font-size:32px;}
+  section{padding:60px 25px;}
+  .products-grid{grid-template-columns:1fr;}
+  header{padding:12px 20px;}
+  .header-logo{height:38px;}
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>KRIVIA</h1>
+<header>
+  <!-- LOGO IMAGE -->
+  <img src="krivia.png" alt="KRIVIA Logo" class="header-logo">
 
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
-    </header>
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+  <nav id="navMenu">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#mission">Mission</a>
+    <a href="#products">Products</a>
+    <a href="#clients">Clients</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <main id="home">
-        <h2>Welcome to KRIVIA</h2>
-        <p>Premium Brass Products</p>
+<!-- HERO -->
+<section class="hero" id="home">
+  <img src="brass_hero_banner.png" alt="Premium Brass Products Collection by KRIVIA" class="hero-bg">
+  <div class="hero-content">
+    <h1>Precision Crafted Premium Brass Products</h1>
+    <p>Manufacturing &amp; exporting high-quality brass products for global markets.</p>
+    <a href="#products" class="btn">Explore Products</a>
+    <a href="#contact" class="btn">Contact Us</a>
+  </div>
+</section>
 
-        <button onclick="showMessage()">Explore</button>
-    </main>
+<!-- SHREE GANESH BLESSING -->
+<section class="ganesh-blessing">
+  <span class="om-symbol">ॐ</span>
+  <img src="shree_ganesh.png" alt="Shree Ganesh Lord - Divine Blessing">
+  <h2>॥ श्री गणेशाय नमः ॥</h2>
+  <p>With the divine blessings of Lord Shree Ganesh, KRIVIA embarks on every endeavor with auspiciousness, wisdom, and prosperity.</p>
+</section>
 
-    <script src="script.js"></script>
+<section id="about" class="about">
+  <div class="section-title"><h2>About KRIVIA</h2></div>
+  <p>KRIVIA is a trusted brass manufacturing and export company delivering premium-quality brass products with modern infrastructure and global standards.</p>
+</section>
+
+<section id="mission" class="mission">
+  <div class="section-title"><h2>Our Mission</h2></div>
+  <p>Our mission at KRIVIA is to deliver world-class brass products by combining traditional craftsmanship with modern manufacturing excellence.</p>
+</section>
+
+<section id="products">
+  <div class="section-title"><h2>Our Product Range</h2></div>
+  <div class="products-grid">
+    <div class="product-card"><div class="product-image"><img src="https://images.unsplash.com/photo-1585412727339-54e4bae3bbf9?w=600&h=500&fit=crop&bg=white" alt="Brass Bathroom Accessories"></div><h3>Brass Bathroom Accessories</h3></div>
+    <div class="product-card"><div class="product-image"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=500&fit=crop" alt="Brass Door Locks"></div><h3>Brass Door Locks</h3></div>
+    <div class="product-card"><div class="product-image"><img src="https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=600&h=500&fit=crop" alt="Brass Décor Items"></div><h3>Brass Décor Items</h3></div>
+    <div class="product-card"><div class="product-image"><img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?w=600&h=500&fit=crop" alt="Brass Antique Pieces"></div><h3>Brass Antique Pieces</h3></div>
+  </div>
+  <div class="view-more-wrap">
+    <a href="1product.html" class="btn">View More Products</a>
+  </div>
+</section>
+
+<section class="clients-section" id="clients">
+  <h2 class="clients-title">Trusted by Global Brands</h2>
+  <div class="logo-wrapper">
+    <div class="logo-track">
+      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/BMW.svg"></div>
+      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6e/Rolls-Royce_Motor_Cars_logo.svg"></div>
+      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Peugeot_Logo.svg"></div>
+      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/1/1f/Swarovski_logo.svg"></div>
+      <div class="logo-item"><img src="https://upload.wikimedia.org/wikipedia/commons/9/9d/Volkswagen_logo_2019.svg"></div>
+    </div>
+  </div>
+</section>
+
+
+
+<footer>
+  © 2026 KRIVIAHARDWARE | Premium Brass Manufacturing & Export
+</footer>
+
+<!-- POPUP -->
+<div id="popupModal" class="popup-modal">
+  <div class="popup-content">
+    <span class="popup-close" onclick="closePopup()">×</span>
+
+    <h2 id="popupTitle">Welcome to KRIVIA</h2>
+
+    <p id="popupMessage">
+      Looking for premium brass manufacturing & export solutions? Get in touch with us today.
+    </p>
+
+    <a href="#home" class="btn" onclick="closePopup()">Continue</a>
+
+  </div>
+</div>
+
+<script>
+
+function toggleMenu(){
+  document.getElementById('navMenu').classList.toggle('active');
+}
+
+function closePopup(){
+  document.getElementById('popupModal').style.display = 'none';
+}
+
+window.addEventListener("load", function(){
+
+  const params = new URLSearchParams(window.location.search);
+
+  if(params.get("success") === "1"){
+
+    document.getElementById("popupTitle").innerText = "Inquiry Sent Successfully";
+
+    document.getElementById("popupMessage").innerText =
+    "Thank you for contacting KRIVIA. Our team will get back to you shortly.";
+
+    document.getElementById("popupModal").style.display = "flex";
+
+  } else {
+
+    setTimeout(function(){
+      document.getElementById("popupModal").style.display = "flex";
+    }, 5000);
+
+  }
+
+});
+
+</script>
 
 </body>
-</html>
+</html> 
